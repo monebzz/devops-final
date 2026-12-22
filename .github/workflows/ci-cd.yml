@@ -86,11 +86,13 @@ jobs:
       - name: Create kind cluster
         uses: helm/kind-action@v1.10.0
       - name: Deploy Kubernetes manifests
-        run: kubectl apply -f k8s/
+        run: |
+          kubectl apply -f k8s/namespace.yaml
+          kubectl apply -f k8s/
       - name: Wait for rollouts
         run: |
-          kubectl rollout status deployment/db -n final-app --timeout=120s
-          kubectl rollout status deployment/backend -n final-app --timeout=120s
-          kubectl rollout status deployment/frontend -n final-app --timeout=120s
+          kubectl rollout status deployment/db -n final-app --timeout=180s
+          kubectl rollout status deployment/backend -n final-app --timeout=180s
+          kubectl rollout status deployment/frontend -n final-app --timeout=180s
       - name: Show cluster status
         run: kubectl get pods,svc -n final-app

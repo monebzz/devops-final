@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Final - Muhammad Muneeb Azhar (SP23-BSE-125)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    nav { margin-bottom: 20px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    ul { list-style: none; padding: 0; text-align: left; }
+    li { padding: 6px 0; border-bottom: 1px solid #eee; }
+    input { padding: 8px; width: 70%; }
+    button { padding: 8px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <button id="refresh-btn" type="button">Refresh</button>
+  </nav>
+  <h1 id="title">DevOps Final - Muhammad Muneeb Azhar (SP23-BSE-125)</h1>
+
+  <div class="card">
+    <p id="api-status">Checking backend...</p>
+    <p id="visits">Total visits: ...</p>
+    <p id="host">Served by container: ...</p>
+  </div>
+
+  <div class="card">
+    <h2>Guestbook</h2>
+    <input id="msg-input" type="text" placeholder="Write a message..." />
+    <button id="send-btn" type="button">Send</button>
+    <ul id="msg-list"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
